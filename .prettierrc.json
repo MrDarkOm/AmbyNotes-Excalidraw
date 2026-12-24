@@ -1,0 +1,15 @@
+{
+  "semi": false,
+  "singleQuote": false,
+  "printWidth": 100,
+  "trailingComma": "all",
+  "endOfLine": "auto",
+  "overrides": [
+    {
+      "files": "updates/**/*.md",
+      "options": {
+        "proseWrap": "never"
+      }
+    }
+  ]
+}

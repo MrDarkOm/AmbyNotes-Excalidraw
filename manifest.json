@@ -1,0 +1,9 @@
+{
+  "id": "amby.excalidraw",
+  "name": "Excalidraw",
+  "version": "1.0.0",
+  "minAppVersion": "0.1.11",
+  "apiVersion": 1,
+  "author": "Amby",
+  "description": "Hand-drawn sketches in .excalidraw files, with cards that show your notes."
+}

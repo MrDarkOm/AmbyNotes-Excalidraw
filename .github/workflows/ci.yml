@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  verify:
+    name: Verify plugin
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout plugin
+        uses: actions/checkout@v5
+        with:
+          path: plugin
+
+      - name: Read pinned Amby Notes host ref
+        id: host
+        working-directory: plugin
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const cfg = JSON.parse(fs.readFileSync("amby-host.json", "utf8"));
+            if (!cfg.repo || !cfg.ref) throw new Error("amby-host.json must specify repo and ref");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `repo=${cfg.repo}\nref=${cfg.ref}\n`);
+          '
+
+      - name: Checkout Amby Notes host
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ steps.host.outputs.repo }}
+          ref: ${{ steps.host.outputs.ref }}
+          path: amby-notes
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: plugin/.nvmrc
+          cache: npm
+          cache-dependency-path: |
+            amby-notes/package-lock.json
+            plugin/package-lock.json
+
+      - name: Install host dependencies
+        working-directory: amby-notes
+        run: npm ci
+
+      - name: Install plugin dependencies
+        working-directory: plugin
+        run: npm ci
+
+      - name: Typecheck, lint, format check, test, and unsigned build
+        working-directory: plugin
+        env:
+          AMBY_HOST_DIR: ${{ github.workspace }}/amby-notes
+        run: npm run verify

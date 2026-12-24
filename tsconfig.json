@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "typeRoots": ["../amby-notes/node_modules/@types"],
+    "paths": {
+      "@amby/plugin-api": ["../amby-notes/packages/plugin-api/src/index.ts"],
+      "@amby/plugin-api/testing": ["../amby-notes/packages/plugin-api/src/testing.ts"],
+      "@/*": ["../amby-notes/src/*"],
+      "react": ["../amby-notes/node_modules/@types/react/index.d.ts"],
+      "react-dom": ["../amby-notes/node_modules/@types/react-dom/index.d.ts"],
+      "react-dom/*": ["../amby-notes/node_modules/@types/react-dom/*"],
+      "react/jsx-runtime": ["../amby-notes/node_modules/@types/react/jsx-runtime.d.ts"],
+      "react/jsx-dev-runtime": ["../amby-notes/node_modules/@types/react/jsx-dev-runtime.d.ts"],
+      "semver": ["../amby-notes/node_modules/@types/semver/index.d.ts"],
+      "*": [
+        "./node_modules/*",
+        "../amby-notes/node_modules/*",
+        "../amby-notes/node_modules/@types/*"
+      ]
+    },
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src", "tests", "manifest.json", "versions.json", "../amby-notes/src/vite-env.d.ts"]
+}
