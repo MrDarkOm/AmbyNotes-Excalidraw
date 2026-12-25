@@ -1,6 +1,15 @@
-# Amby Notes — Excalidraw (`amby.excalidraw`)
+# Excalidraw, modified for Amby (`amby.excalidraw`)
 
-Official plugin for [Amby Notes](https://github.com/MrDarkOm/amby-notes): draw by hand in `.excalidraw` files, with cards that show your notes. The editor is [Excalidraw](https://github.com/excalidraw/excalidraw) (MIT).
+Plugin for [Amby Notes](https://github.com/MrDarkOm/amby-notes): draw by hand in `.excalidraw` files, with cards that show your notes.
+
+**This is a modified Excalidraw.** It is built on [Excalidraw](https://github.com/excalidraw/excalidraw) 0.18.1 (MIT, © Excalidraw) and maintained by the author of Amby. It is not an official Excalidraw product; please report its problems here, not to the Excalidraw project.
+
+What differs from the original:
+
+- drawings are opened, saved and recovered by Amby, as files in your vault;
+- cards show notes of the vault, and links can point to notes;
+- the look, the language and the theme follow Amby;
+- the fonts are inside the plugin, so nothing is loaded from a server; the Chinese font is left out.
 
 The file format, saving, recovery and conflicts belong to Amby; this repository holds the editor, its texts and styles, and the package build.
 
@@ -28,4 +37,4 @@ Versions are independent of the app and follow SemVer without a `v`. The Actions
 
 ## License
 
-GNU Affero General Public License v3.0 only. See [LICENSE](LICENSE).
+The code of this repository: GNU Affero General Public License v3.0 only, see [LICENSE](LICENSE). Excalidraw: MIT, see [licenses/excalidraw.txt](licenses/excalidraw.txt). The build puts the license texts of Excalidraw and the libraries it uses at the top of `editor.js`. The fonts come with Excalidraw and keep their own licenses.

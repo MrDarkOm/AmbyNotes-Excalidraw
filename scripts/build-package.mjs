@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer"
 import console from "node:console"
 import crypto from "node:crypto"
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import process from "node:process"
@@ -24,6 +24,8 @@ const PACKAGE_JSON_FILE = path.join(PLUGIN_ROOT, "package.json")
 
 const TRUSTED_PUBLIC_KEY_PLACEHOLDER = "0".repeat(64)
 const EXCALIDRAW_DIST = path.join(PLUGIN_ROOT, "node_modules/@excalidraw/excalidraw/dist/prod")
+/** The npm package of Excalidraw comes without its license text. */
+const EXCALIDRAW_LICENSE = path.join(PLUGIN_ROOT, "licenses/excalidraw.txt")
 
 /** Chinese glyphs, 12 MB: such text keeps the font of the system. */
 const FONTS_LEFT_OUT = new Set(["Xiaolai"])
@@ -213,6 +215,36 @@ function inlineFonts() {
   }
 }
 
+/** The license texts of everything from npm that ended up in the file: they must travel with it. */
+function licenseBanner(moduleIds) {
+  const roots = new Set()
+  for (const id of moduleIds) {
+    const match = /^\0?(.*\/node_modules\/(?:@[^/]+\/)?[^/]+)\//u.exec(id.replaceAll("\\", "/"))
+    if (match && existsSync(path.join(match[1], "package.json"))) roots.add(match[1])
+  }
+  const packages = new Map()
+  for (const root of roots) {
+    const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))
+    const file = readdirSync(root).find((name) => /^licen[cs]e(?!-MPL)/iu.test(name))
+    let text = file ? readFileSync(path.join(root, file), "utf8") : ""
+    if (pkg.name === "@excalidraw/excalidraw") text = readFileSync(EXCALIDRAW_LICENSE, "utf8")
+    const author = typeof pkg.author === "string" ? pkg.author : pkg.author?.name
+    const source = pkg.homepage ?? pkg.repository?.url ?? pkg.repository ?? ""
+    packages.set(
+      pkg.name,
+      `${pkg.name} ${pkg.version} (${pkg.license ?? "see below"}) ${source}\n` +
+        (text || (author ? `Author: ${author}\n` : "")),
+    )
+  }
+  if (packages.size === 0) return ""
+  const notices = [...packages].sort(([a], [b]) => (a < b ? -1 : 1)).map(([, notice]) => notice)
+  const text = [
+    "Excalidraw, modified for Amby. This file contains the following software:",
+    ...notices.map((notice) => notice.trim()),
+  ].join("\n\n----\n\n")
+  return `/*!\n${text.replaceAll("*/", "* /")}\n*/\n`
+}
+
 /** Builds one ESM file without imports: React and `@amby/plugin-api` come from the running app. */
 async function bundle({ entry, fileName, hostDir }) {
   const [{ build }, { default: react }, { sharedModuleImports }] = await Promise.all([
@@ -245,7 +277,10 @@ async function bundle({ entry, fileName, hostDir }) {
   if (extra.length > 0) {
     throw new Error(`Not in the package: ${extra.map((file) => file.fileName).join(", ")}`)
   }
-  return { code: chunks[0].code, css: assets.map(({ source }) => source.toString()) }
+  return {
+    code: licenseBanner(Object.keys(chunks[0].modules)) + chunks[0].code,
+    css: assets.map(({ source }) => source.toString()),
+  }
 }
 
 /**

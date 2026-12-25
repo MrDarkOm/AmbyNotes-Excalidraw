@@ -40,6 +40,14 @@ it("carries the fonts inside, except the Chinese one", () => {
   expect(editor).not.toMatch(/fonts\/(?!Xiaolai)\w+\/[\w-]+\.woff2/u)
 })
 
+it("says that Excalidraw is modified and carries its license", () => {
+  expect(repoManifest.name).toBe("Excalidraw (modified for Amby)")
+  const editor = built.files["editor.js"]
+  expect(editor.startsWith("/*!\nExcalidraw, modified for Amby.")).toBe(true)
+  expect(editor).toContain("Copyright (c) 2020 Excalidraw")
+  expect(editor).toMatch(/^roughjs [\d.]+ \(MIT\)/mu)
+})
+
 it("is signed, and a changed package is refused", async () => {
   const manifest = await builder.verifyBuiltPackage(built.packagePath, trust)
   expect(manifest).toMatchObject({ id: "amby.excalidraw", version: repoManifest.version })

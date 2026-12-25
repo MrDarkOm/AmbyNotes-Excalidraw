@@ -1,8 +1,8 @@
 {
   "name": "amby-excalidraw",
   "private": true,
-  "version": "1.0.0",
-  "description": "Official Excalidraw plugin (amby.excalidraw) for Amby Notes",
+  "version": "0.0.1",
+  "description": "Excalidraw, modified for Amby Notes (plugin amby.excalidraw)",
   "type": "module",
   "license": "AGPL-3.0-only",
   "engines": {
