@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The floating bars of the editor use the background of the page.
+- The floating bars of the editor use the background of the window.
 
 ## 0.0.2
 
