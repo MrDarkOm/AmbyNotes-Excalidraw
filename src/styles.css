@@ -244,3 +244,11 @@
   .amby-sketch-browse-btn:hover {
   background-color: color-mix(in srgb, var(--color-surface-hover) 80%, transparent) !important;
 }
+
+/* The line colour of a dark theme vanishes on a floating layer, as in the app's own menus. */
+.dark
+  .amby-sketch-editor
+  .excalidraw
+  :is(.sidebar, .dropdown-menu .dropdown-menu-container, .excalidraw-hyperlinkContainer) {
+  border-color: color-mix(in oklch, var(--color-line-strong) 70%, transparent) !important;
+}

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The floating bars of the editor use the background of the window.
+- Menus and the library panel have a visible border in dark themes.
 
 ## 0.0.2
 
