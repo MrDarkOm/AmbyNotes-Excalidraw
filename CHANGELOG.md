@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The floating bars of the editor use the background of the page.
+
 ## 0.0.2
 
 - Installs in the beta and Dev builds of Amby 0.1.11. The editor has not changed.

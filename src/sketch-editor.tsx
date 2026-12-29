@@ -1135,7 +1135,7 @@ export function SketchEditor({
                   label={t("sketch.tools")}
                   data-testid="sketch-collapsed-tools-trigger"
                   className={cn(
-                    "gap-1.5 rounded-xl border border-line/80 bg-surface-raised/95 px-2.5 text-fg shadow-2 select-none",
+                    "gap-1.5 rounded-xl border border-line/80 bg-editor-bg/95 px-2.5 text-fg shadow-2 select-none",
                     isToolsOpen && "bg-surface-hover text-fg font-medium",
                     "w-auto",
                   )}
@@ -1166,7 +1166,7 @@ export function SketchEditor({
                     handleAddNoteCard()
                     setIsToolsOpen(false)
                   }}
-                  className="rounded-xl border border-line/80 bg-surface-raised/95 p-1 shadow-3 backdrop-blur-md"
+                  className="rounded-xl border border-line/80 bg-editor-bg/95 p-1 shadow-3 backdrop-blur-md"
                 />
               </PopoverContent>
             </Popover>
@@ -1178,7 +1178,7 @@ export function SketchEditor({
               onSelectShape={handleSelectShape}
               onAddTextCard={handleAddTextCard}
               onAddNoteCard={handleAddNoteCard}
-              className="rounded-xl border border-line/80 bg-surface-raised/95 p-1 shadow-2"
+              className="rounded-xl border border-line/80 bg-editor-bg/95 p-1 shadow-2"
             />
           )}
         </div>
@@ -1192,7 +1192,7 @@ export function SketchEditor({
             type="button"
             label={t("sketch.showLibrary")}
             onClick={handleToggleLibrary}
-            className="rounded-xl border border-line/80 bg-surface-raised/95 text-fg shadow-2"
+            className="rounded-xl border border-line/80 bg-editor-bg/95 text-fg shadow-2"
           >
             <Library className="size-4" />
           </IconButton>
@@ -1201,7 +1201,7 @@ export function SketchEditor({
 
       {/* Area Controls (Identical to Canvas Toolbar) */}
       <div className="absolute bottom-3 right-3 z-10 flex items-center select-none">
-        <div className="flex items-center gap-0.5 rounded-xl border border-line/80 bg-surface-raised/95 p-1 shadow-2">
+        <div className="flex items-center gap-0.5 rounded-xl border border-line/80 bg-editor-bg/95 p-1 shadow-2">
           <ToolbarButton title={t("canvas.zoomOut")} onClick={handleZoomOut}>
             <ZoomOut className="size-3.5" />
           </ToolbarButton>
