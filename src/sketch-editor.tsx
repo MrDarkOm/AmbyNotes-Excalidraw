@@ -60,6 +60,7 @@ import {
 } from "@amby/plugin-api"
 import { EXCALIDRAW_DEFAULT_BG, SKETCH_UI_CARD_COLORS } from "./sketch-palette"
 import { SKETCH_PLUGIN_ID } from "./sketch-constants"
+import { sceneDefaults, sketchSettings, type SketchSettings } from "./sketch-settings"
 import { excalidrawLanguage } from "./excalidraw-language"
 import { SketchErrorBoundary } from "./sketch-error-boundary"
 import { SketchNoteEmbeddable } from "./sketch-note-embeddable"
@@ -103,6 +104,8 @@ function getToolIcon(toolType: string, activeShape: SketchShapeType) {
 }
 
 export interface SketchEditorProps extends Omit<DocumentEditorProps, "vault"> {
+  /** The plugin's settings as they were when the drawing opened; the theme follows them. */
+  settings?: SketchSettings
   vault?: string | null
   /** Reads a file by its path from the root of the vault, for the notes shown on cards. */
   readFile?: (relPath: string) => Promise<string>
@@ -175,8 +178,10 @@ export function SketchEditor({
   treeItems,
   onOpenNote,
   readFile,
+  settings = sketchSettings(),
 }: SketchEditorProps) {
-  const isDark = useIsDarkTheme()
+  const appIsDark = useIsDarkTheme()
+  const isDark = settings.theme === "app" ? appIsDark : settings.theme === "dark"
   const { t, language } = useT(SKETCH_PLUGIN_ID)
   const containerRef = React.useRef<HTMLDivElement>(null)
   const excalidrawAPIRef = React.useRef<ExcalidrawImperativeAPI | null>(null)
@@ -260,6 +265,7 @@ export function SketchEditor({
       elements: parsed.elements,
       appState: {
         ...safeAppState,
+        ...sceneDefaults(settings, safeAppState),
         theme: isDark ? "dark" : "light",
         viewModeEnabled: Boolean(isLocked),
         viewBackgroundColor: sketchDisplayBackground(

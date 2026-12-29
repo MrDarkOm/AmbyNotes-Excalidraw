@@ -41,7 +41,8 @@ it("carries the fonts inside, except the Chinese one", () => {
 })
 
 it("says that Excalidraw is modified and carries its license", () => {
-  expect(repoManifest.name).toBe("Excalidraw (modified for Amby)")
+  expect(repoManifest.name).toBe("Excalidraw")
+  expect(repoManifest.description).toContain("modified for Amby")
   const editor = built.files["editor.js"]
   expect(editor.startsWith("/*!\nExcalidraw, modified for Amby.")).toBe(true)
   expect(editor).toContain("Copyright (c) 2020 Excalidraw")

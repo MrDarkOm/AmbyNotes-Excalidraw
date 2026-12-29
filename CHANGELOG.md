@@ -2,8 +2,9 @@
 
 ## Unreleased
 
+- The plugin is called "Excalidraw"; its description says it is modified for Amby.
 - The floating bars of the editor use the background of the window.
-- Menus and the library panel have a visible border in dark themes.
+- Menus and the library panel have a visible border in dark themes. - Settings in Settings → Plugins: canvas theme, grid and snapping of new drawings, font and line of new elements, export. They need an Amby with declared plugin settings.
 
 ## 0.0.2
 
